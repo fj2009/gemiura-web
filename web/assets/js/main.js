@@ -80,7 +80,7 @@
   }, { passive: true });
 
   const enlacesNav = $$('.nav__enlaces a');
-  const secciones = ['servicios', 'plataforma', 'colaboraciones', 'planes', 'metodo', 'contacto']
+  const secciones = ['servicios', 'proyectos', 'plataforma', 'colaboraciones', 'planes', 'metodo', 'contacto']
     .map(id => document.getElementById(id)).filter(Boolean);
 
   if ('IntersectionObserver' in window) {

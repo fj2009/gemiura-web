@@ -153,38 +153,61 @@
     });
   };
 
-  /* ── 3 · contadores animados (numeros en precios/ids) ────────── */
+  /* ── 3 · contadores animados ─────────────────────────────────── */
   const montarContadores = () => {
     const objetivos = $$('.plan__precio');
-    if (!objetivos.length || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        if (el.__contado) return;
-        el.__contado = true;
-        // animar el numero principal
-        const m = el.textContent.match(/(\d[\d\.]*)/);
-        if (!m) return;
-        const num = parseInt(m[1].replace(/\./g, ''), 10);
-        if (!num) return;
-        const sufijo = el.innerHTML.replace(m[1], '%%N%%');
-        const obj = { v: 0 };
-        anime({
-          targets: obj,
-          v: num,
-          round: 1,
-          duration: 1400,
-          easing: 'easeOutExpo',
-          update: () => {
-            const form = String(obj.v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-            el.innerHTML = sufijo.replace('%%N%%', form);
-          }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.__contado) return;
+          el.__contado = true;
+          const m = el.textContent.match(/(\d[\d\.]*)/);
+          if (!m) return;
+          const num = parseInt(m[1].replace(/\./g, ''), 10);
+          if (!num) return;
+          const sufijo = el.innerHTML.replace(m[1], '%%N%%');
+          const obj = { v: 0 };
+          anime({
+            targets: obj, v: num, round: 1, duration: 1400, easing: 'easeOutExpo',
+            update: () => {
+              const form = String(obj.v).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+              el.innerHTML = sufijo.replace('%%N%%', form);
+            }
+          });
+          io.unobserve(el);
         });
-        io.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    objetivos.forEach(el => io.observe(el));
+      }, { threshold: 0.4 });
+      objetivos.forEach(el => io.observe(el));
+    }
+
+    const nums = $$('.contador[data-contar]');
+    if (nums.length && 'IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.__contado) return;
+          el.__contado = true;
+          const target = parseFloat(el.dataset.contar || '0');
+          const suf = el.dataset.sufijo || '';
+          const pref = el.dataset.prefijo || '';
+          const dec = String(el.dataset.contar).includes('.') ? 1 : 0;
+          const obj = { v: 0 };
+          anime({
+            targets: obj, v: target, duration: 1600, easing: 'easeOutExpo',
+            update: () => {
+              const val = dec ? obj.v.toFixed(dec) : Math.round(obj.v);
+              el.textContent = pref + val + suf;
+            },
+            complete: () => { el.textContent = pref + (dec ? target.toFixed(dec) : Math.round(target)) + suf; }
+          });
+          io2.unobserve(el);
+        });
+      }, { threshold: 0.35 });
+      nums.forEach(el => io2.observe(el));
+    }
   };
 
   /* ── 4 · botones magneticos sutiles ──────────────────────────── */
@@ -206,11 +229,26 @@
   /* ── 5 · brillo de cursor sobre fichas ───────────────────────── */
   const montarBrillo = () => {
     if (!fino) return;
-    $$('.ficha, .plan, .colaborador, .pase-caso').forEach(card => {
+    $$('.ficha, .plan, .colaborador, .pase-caso, .proyecto, .resena').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
         card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(2) + '%');
         card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(2) + '%');
+      });
+    });
+  };
+
+  const montarTilt = () => {
+    if (!fino) return;
+    $$('.proyecto:not(.proyecto--grande)').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
       });
     });
   };
@@ -221,6 +259,7 @@
     montarContadores();
     montarMagneticos();
     montarBrillo();
+    montarTilt();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

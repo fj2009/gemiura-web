@@ -96,7 +96,7 @@
   </script>
   <link rel="preload" href="assets/fonts/darkergrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrainsmono-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261103-5">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261103-6">
 </head>
 <body>
 
@@ -118,6 +118,7 @@
     </a>
     <nav class="nav__enlaces" aria-label="Principal">
       <a href="#servicios" data-seccion="servicios">Servicios</a>
+      <a href="#proyectos" data-seccion="proyectos">Proyectos</a>
       <a href="#plataforma" data-seccion="plataforma">Plataforma</a>
       <a href="#colaboraciones" data-seccion="colaboraciones">Colaboraciones</a>
       <a href="#planes" data-seccion="planes">Planes</a>
@@ -145,6 +146,7 @@
   <div class="menu-movil" id="menu-movil" hidden>
     <nav class="menu-movil__nav" aria-label="Menú móvil">
       <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
       <a href="#plataforma">Plataforma</a>
       <a href="#colaboraciones">Colaboraciones</a>
       <a href="#planes">Planes</a>
@@ -194,6 +196,7 @@
       </div>
 
       <div class="hero__contenido">
+        <p class="hero__disponible" data-escena="1"><span class="hero__disponible-dot"></span>Disponible para nuevos proyectos</p>
         <p class="kicker hero__kicker" data-escena="1">Gemiura — infraestructura, datos y ciberseguridad</p>
         <h1 class="hero__titulo">
           <span class="linea" data-escena="2" style="--d:180"><span>La infraestructura</span></span>
@@ -207,33 +210,48 @@
           primer cable hasta la revisión del mes siguiente.
         </p>
         <div class="hero__acciones" data-escena="7">
-          <a class="btn btn--primario" href="#servicios">Ver servicios</a>
-          <a class="btn fantasma" href="#planes">Calcular un plan</a>
+          <a class="btn btn--primario" href="#contacto">Pedir propuesta <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn fantasma" href="#proyectos">Ver proyectos</a>
+        </div>
+        <div class="hero__prueba" data-escena="8">
+          <div class="hero__avatares" aria-hidden="true">
+            <span style="--av:#FC6B00">D</span><span style="--av:#3f6b4c">H</span><span style="--av:#F6B050">S</span>
+          </div>
+          <div class="hero__prueba-texto">
+            <span class="hero__estrellas">★★★★★</span>
+            <span>Confianza real de empresas que ya operan con nosotros</span>
+          </div>
         </div>
       </div>
 
       <div class="hero__lateral">
-        <aside class="hero__motivaciones" data-escena="8" aria-label="Por qué lo hacemos así">
-          <p class="motivaciones__cabecera">Por qué lo hacemos así</p>
-          <h2 class="motivaciones__titulo">No todo se resuelve con una suscripción.</h2>
-          <ul class="motivaciones__lista">
-            <li>
-              <span class="motivaciones__num">01</span>
-              <span class="motivaciones__texto">Cuando ninguna herramienta estándar encaja con el encargo, se construye.</span>
-            </li>
-            <li>
-              <span class="motivaciones__num">02</span>
-              <span class="motivaciones__texto">Todo se despliega dentro de la red del cliente, sin servicios externos.</span>
-            </li>
-            <li>
-              <span class="motivaciones__num">03</span>
-              <span class="motivaciones__texto">Lo que se entrega se puede verificar: no hay que creerlo, está escrito.</span>
-            </li>
-            <li>
-              <span class="motivaciones__num">04</span>
-              <span class="motivaciones__texto">Un solo interlocutor para servidores, datos, vídeo y webs.</span>
-            </li>
+        <aside class="hero__panel" data-escena="8" aria-label="Panel de control">
+          <div class="hero__panel-cab">
+            <span class="hero__panel-led"><span class="led led--vivo"></span>Sistemas en línea</span>
+            <span class="hero__panel-id">GEM/OPS</span>
+          </div>
+          <div class="hero__panel-metricas">
+            <div class="metrica">
+              <span class="metrica__valor"><span class="contador" data-contar="99.9" data-sufijo="%">0</span></span>
+              <span class="metrica__label">Disponibilidad objetivo</span>
+              <span class="metrica__barra"><span style="--w:92%"></span></span>
+            </div>
+            <div class="metrica">
+              <span class="metrica__valor"><span class="contador" data-contar="24">0</span>/7</span>
+              <span class="metrica__label">Monitorización activa</span>
+              <span class="metrica__barra"><span style="--w:100%"></span></span>
+            </div>
+          </div>
+          <ul class="hero__panel-lista">
+            <li><span class="led led--ok"></span><span>Copias verificadas</span><b>OK</b></li>
+            <li><span class="led led--ok"></span><span>Red segmentada</span><b>OK</b></li>
+            <li><span class="led led--ok"></span><span>Cámaras operativas</span><b>OK</b></li>
+            <li><span class="led led--vivo"></span><span>Auditoría de seguridad</span><b>ACTIVA</b></li>
           </ul>
+          <div class="hero__panel-pie">
+            <span>Todo documentado.</span>
+            <span class="hero__panel-tag">Sin nube ajena</span>
+          </div>
         </aside>
       </div>
 
@@ -1025,6 +1043,7 @@
       </div>
       <nav class="pie__mapa" aria-label="Pie de página">
         <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
         <a href="#plataforma">Plataforma</a>
         <a href="#colaboraciones">Colaboraciones</a>
         <a href="#planes">Planes</a>
@@ -1088,10 +1107,10 @@
     </p>
   </article>
 
-  <script src="assets/js/anime.min.js?v=20261103-5"></script>
-  <script src="assets/js/two.min.js?v=20261103-5"></script>
-  <script src="assets/js/main.js?v=20261103-5"></script>
-  <script src="assets/js/fx.js?v=20261103-5"></script>
-  <script src="assets/js/consent.js?v=20261103-5"></script>
+  <script src="assets/js/anime.min.js?v=20261103-6"></script>
+  <script src="assets/js/two.min.js?v=20261103-6"></script>
+  <script src="assets/js/main.js?v=20261103-6"></script>
+  <script src="assets/js/fx.js?v=20261103-6"></script>
+  <script src="assets/js/consent.js?v=20261103-6"></script>
 </body>
 </html>
