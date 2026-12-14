@@ -593,7 +593,7 @@
         (nombre ? formPlanes.querySelector('[name="email"]') : formPlanes.querySelector('[name="nombre"]')).focus();
         return;
       }
-      const destino = formPlanes.dataset.correo || 'gemiurasolution@gmail.com';
+      const destino = 'gemiurasolution@gmail.com';
       const p = construirPropuesta();
       const asunto = 'Propuesta y reunión — ' + (p.empresa || p.nombre);
       const cuerpo = p.texto.replace(/\n/g, '\r\n');
@@ -640,7 +640,7 @@
         enlace.click();
         enlace.remove();
         setTimeout(() => URL.revokeObjectURL(enlace.href), 1500);
-        estado('Propuesta descargada. Envíela a ' + (formPlanes.dataset.correo || 'gemiurasolution@gmail.com') + '.', 'ok');
+        estado('Propuesta descargada. Envíela a gemiurasolution@gmail.com.', 'ok');
       });
     }
 

@@ -376,6 +376,22 @@ body.estatico .tachon::after { transform: scaleX(1); }
   text-decoration: none;
 }
 
+/* brillo de cursor en tarjetas */
+.ficha, .plan, .colaborador, .pase-caso {
+  --mx: 50%;
+  --my: 30%;
+}
+.ficha::after, .plan::after, .colaborador::after, .pase-caso::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(252,107,0,.10), transparent 58%);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+.ficha:hover::after, .plan:hover::after, .colaborador:hover::after, .pase-caso:hover::after { opacity: 1; }
+
 /* ── hero ────────────────────────────────────────────────────────── */
 .hero {
   position: relative;
@@ -395,6 +411,16 @@ body.estatico .tachon::after { transform: scaleX(1); }
     radial-gradient(72% 62% at 86% 76%, rgba(252, 107, 0, 0.18), transparent 62%),
     radial-gradient(56% 48% at 8% 6%, rgba(246, 176, 80, 0.18), transparent 66%);
 }
+.hero__campo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: .95;
+}
+.hero__campo canvas { width: 100% !important; height: 100% !important; display: block; }
+:root[data-tema="oscuro"] .hero__campo { mix-blend-mode: screen; opacity: .75; }
 .hero__reticula {
   position: absolute;
   inset: 0;
@@ -486,7 +512,10 @@ body.estatico .tachon::after { transform: scaleX(1); }
   100% { transform: scale(3.6); opacity: 0; }
 }
 
-.hero__contenido { max-width: 880px; align-self: center; min-width: 0; }
+.hero__contenido { max-width: 880px; align-self: center; min-width: 0; position: relative; z-index: 3; }
+.hero__lateral { position: relative; z-index: 3; }
+.hero__plano { z-index: 1; }
+.hero__reticula { z-index: 0; }
 .hero__kicker {
   margin-bottom: clamp(18px, 2.8vh, 30px);
   color: var(--flame-deep);
@@ -2390,6 +2419,7 @@ body.estatico .plano-trazos .trazo { stroke-dashoffset: 0; animation: none; }
 body.estatico .plano-nodos .nodo { opacity: 1; animation: none; }
 body.estatico .plano-corriente .pulso { animation: none; opacity: 0; }
 body.estatico .plano-nodos .onda { animation: none; opacity: 0; }
+body.estatico .hero__campo { display: none !important; }
 body.estatico .led--vivo { animation: none; }
 body.estatico * { transition: none !important; }
 
