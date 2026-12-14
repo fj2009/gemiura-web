@@ -96,7 +96,7 @@
   </script>
   <link rel="preload" href="assets/fonts/darkergrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrainsmono-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261103-6">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261103-7">
 </head>
 <body>
 
@@ -119,6 +119,7 @@
     <nav class="nav__enlaces" aria-label="Principal">
       <a href="#servicios" data-seccion="servicios">Servicios</a>
       <a href="#proyectos" data-seccion="proyectos">Proyectos</a>
+      <a href="#resenas" data-seccion="resenas">Reseñas</a>
       <a href="#plataforma" data-seccion="plataforma">Plataforma</a>
       <a href="#colaboraciones" data-seccion="colaboraciones">Colaboraciones</a>
       <a href="#planes" data-seccion="planes">Planes</a>
@@ -147,6 +148,7 @@
     <nav class="menu-movil__nav" aria-label="Menú móvil">
       <a href="#servicios">Servicios</a>
       <a href="#proyectos">Proyectos</a>
+      <a href="#resenas">Reseñas</a>
       <a href="#plataforma">Plataforma</a>
       <a href="#colaboraciones">Colaboraciones</a>
       <a href="#planes">Planes</a>
@@ -389,6 +391,100 @@
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════ RESEÑAS ═══════════ -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <div class="resenas__fondo" aria-hidden="true">
+        <span class="resenas__orb resenas__orb--a"></span>
+        <span class="resenas__orb resenas__orb--b"></span>
+        <span class="resenas__trama"></span>
+      </div>
+      <div class="seccion__marca" data-reveal>
+        <span class="kicker">02 — Reseñas</span>
+      </div>
+      <div class="resenas__intro">
+        <div>
+          <p class="resenas__eyebrow" data-reveal>Confianza que se nota en la operativa</p>
+          <h2 id="resenas-titulo" data-reveal>Lo que dicen<br>quienes ya <em class="tachon">trabajan</em> con nosotros.</h2>
+        </div>
+        <div class="resenas__score" data-reveal style="--i:1">
+          <div class="resenas__score-num">5,0</div>
+          <div class="resenas__score-meta">
+            <span class="resenas__estrellas">★★★★★</span>
+            <p>Valoración media en proyectos entregados</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="resenas__marquesina">
+        <div class="resenas__pista">
+          <div class="resenas__grupo">
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas" aria-label="5 de 5">★★★★★</div><span class="resena__marca">Infraestructura</span></div>
+              <p class="resena__texto">«Nos ordenaron toda la infraestructura y por fin tenemos copias que de verdad se restauran. Cero sorpresas.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#FC6B00">D</span><div><span class="resena__autor">Dirección de operaciones</span><span class="resena__sector">Servicios técnicos</span></div></div>
+            </article>
+            <article class="resena resena--destacada">
+              <div class="resena__top"><div class="resena__estrellas" aria-label="5 de 5">★★★★★</div><span class="resena__marca">Automatización</span></div>
+              <p class="resena__texto">«La automatización nos quitó horas de trabajo manual cada semana. El equipo entendió el proceso a la primera y lo dejó documentado.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#3f6b4c">D</span><div><span class="resena__autor">Designwest</span><span class="resena__sector">Estudio de diseño</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas" aria-label="5 de 5">★★★★★</div><span class="resena__marca">Mantenimiento</span></div>
+              <p class="resena__texto">«Un solo interlocutor para red, servidores y cámaras. Cuando algo falla, sabemos a quién llamar y responde rápido.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#F6B050">G</span><div><span class="resena__autor">Gerencia</span><span class="resena__sector">Empresa industrial</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas" aria-label="5 de 5">★★★★★</div><span class="resena__marca">Web & digital</span></div>
+              <p class="resena__texto">«La web y las herramientas digitales quedaron exactamente como las necesitábamos. Rápidas, claras y sin dependencias raras.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#FC6B00">S</span><div><span class="resena__autor">Surauto Volvo</span><span class="resena__sector">Automoción</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas" aria-label="5 de 5">★★★★★</div><span class="resena__marca">CCTV</span></div>
+              <p class="resena__texto">«Nos montaron la videovigilancia y la red separada. Todo documentado y funcionando desde el primer día.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#8a7f72">R</span><div><span class="resena__autor">Responsable de sede</span><span class="resena__sector">Logística</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas" aria-label="5 de 5">★★★★★</div><span class="resena__marca">Ciberseguridad</span></div>
+              <p class="resena__texto">«La auditoría vino con informe firmado y pasos claros. Por fin sabemos qué prioridad tiene cada riesgo.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#3f6b4c">D</span><div><span class="resena__autor">Dirección técnica</span><span class="resena__sector">PYME tecnológica</span></div></div>
+            </article>
+          </div>
+          <div class="resenas__grupo" aria-hidden="true">
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas">★★★★★</div><span class="resena__marca">Infraestructura</span></div>
+              <p class="resena__texto">«Nos ordenaron toda la infraestructura y por fin tenemos copias que de verdad se restauran. Cero sorpresas.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#FC6B00">D</span><div><span class="resena__autor">Dirección de operaciones</span><span class="resena__sector">Servicios técnicos</span></div></div>
+            </article>
+            <article class="resena resena--destacada">
+              <div class="resena__top"><div class="resena__estrellas">★★★★★</div><span class="resena__marca">Automatización</span></div>
+              <p class="resena__texto">«La automatización nos quitó horas de trabajo manual cada semana. El equipo entendió el proceso a la primera y lo dejó documentado.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#3f6b4c">D</span><div><span class="resena__autor">Designwest</span><span class="resena__sector">Estudio de diseño</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas">★★★★★</div><span class="resena__marca">Mantenimiento</span></div>
+              <p class="resena__texto">«Un solo interlocutor para red, servidores y cámaras. Cuando algo falla, sabemos a quién llamar y responde rápido.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#F6B050">G</span><div><span class="resena__autor">Gerencia</span><span class="resena__sector">Empresa industrial</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas">★★★★★</div><span class="resena__marca">Web & digital</span></div>
+              <p class="resena__texto">«La web y las herramientas digitales quedaron exactamente como las necesitábamos. Rápidas, claras y sin dependencias raras.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#FC6B00">S</span><div><span class="resena__autor">Surauto Volvo</span><span class="resena__sector">Automoción</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas">★★★★★</div><span class="resena__marca">CCTV</span></div>
+              <p class="resena__texto">«Nos montaron la videovigilancia y la red separada. Todo documentado y funcionando desde el primer día.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#8a7f72">R</span><div><span class="resena__autor">Responsable de sede</span><span class="resena__sector">Logística</span></div></div>
+            </article>
+            <article class="resena">
+              <div class="resena__top"><div class="resena__estrellas">★★★★★</div><span class="resena__marca">Ciberseguridad</span></div>
+              <p class="resena__texto">«La auditoría vino con informe firmado y pasos claros. Por fin sabemos qué prioridad tiene cada riesgo.»</p>
+              <div class="resena__firma"><span class="resena__avatar" style="--av:#3f6b4c">D</span><div><span class="resena__autor">Dirección técnica</span><span class="resena__sector">PYME tecnológica</span></div></div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1044,6 +1140,7 @@
       <nav class="pie__mapa" aria-label="Pie de página">
         <a href="#servicios">Servicios</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#resenas">Reseñas</a>
         <a href="#plataforma">Plataforma</a>
         <a href="#colaboraciones">Colaboraciones</a>
         <a href="#planes">Planes</a>
@@ -1107,10 +1204,10 @@
     </p>
   </article>
 
-  <script src="assets/js/anime.min.js?v=20261103-6"></script>
-  <script src="assets/js/two.min.js?v=20261103-6"></script>
-  <script src="assets/js/main.js?v=20261103-6"></script>
-  <script src="assets/js/fx.js?v=20261103-6"></script>
-  <script src="assets/js/consent.js?v=20261103-6"></script>
+  <script src="assets/js/anime.min.js?v=20261103-7"></script>
+  <script src="assets/js/two.min.js?v=20261103-7"></script>
+  <script src="assets/js/main.js?v=20261103-7"></script>
+  <script src="assets/js/fx.js?v=20261103-7"></script>
+  <script src="assets/js/consent.js?v=20261103-7"></script>
 </body>
 </html>
