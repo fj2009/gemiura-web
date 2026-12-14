@@ -183,7 +183,7 @@
   if (form) {
     const shown = { m: 0, a: 0 };
     const fmt = n => n.toLocaleString('es-ES') + ' €';
-    const $el = id => $(id);
+    const $el = id => document.getElementById(id);
     const base = $el('base');
     const sedes = $el('sedes');
     const cams = $el('cams');
