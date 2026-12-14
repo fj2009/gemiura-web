@@ -80,7 +80,7 @@
   }, { passive: true });
 
   const enlacesNav = $$('.nav__enlaces a');
-  const secciones = ['servicios', 'proyectos', 'resenas', 'plataforma', 'colaboraciones', 'planes', 'metodo', 'contacto']
+  const secciones = ['servicios', 'proyectos', 'resenas', 'plataforma', 'colaboraciones', 'planes', 'metodo', 'faq', 'contacto']
     .map(id => document.getElementById(id)).filter(Boolean);
 
   if ('IntersectionObserver' in window) {
@@ -701,7 +701,22 @@
     calcular(true);
   }
 
-  /* ── 10 · arranque ──────────────────────────────────────────── */
+  /* ── 10 · volver arriba ────────────────────────────────────────── */
+  const subirBtn = $('#volver-arriba');
+  if (subirBtn) {
+    const mostrar = () => {
+      const visible = scrollY > 400;
+      subirBtn.hidden = !visible;
+      subirBtn.classList.toggle('visible', visible);
+    };
+    subirBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: estatico ? 'auto' : 'smooth' });
+    });
+    addEventListener('scroll', mostrar, { passive: true });
+    mostrar();
+  }
+
+  /* ── 11 · arranque ──────────────────────────────────────────── */
   alScroll();
 
   if (new URLSearchParams(location.search).has('debug')) {
