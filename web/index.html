@@ -100,6 +100,12 @@
 </head>
 <body>
 
+  <div class="fondo-ambiente" aria-hidden="true">
+    <span class="fa1" data-parallax="0.04"></span>
+    <span class="fa2" data-parallax="0.05"></span>
+    <span class="fa3" data-parallax="0.03"></span>
+  </div>
+
   <div class="progreso" aria-hidden="true"><span id="barra-progreso"></span></div>
 
   <header class="nav" id="nav">
@@ -1182,7 +1188,7 @@
       <span class="pi__marca">Gemiura</span>
       <span class="pi__meta">Propuesta orientativa · documento comercial</span>
     </header>
-    <h1>Propuesta orientativa</h1>
+    <h2>Propuesta orientativa</h2>
     <p class="pi__fecha">Fecha: <span id="pi-fecha"></span></p>
     <p class="pi__cliente"><strong id="pi-cliente"></strong><br><span id="pi-contacto"></span></p>
     <h2>Configuración</h2>
@@ -1204,6 +1210,9 @@
     </p>
   </article>
 
+  <button class="volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M12 18l-5-5M12 18l5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
   <script src="assets/js/anime.min.js?v=20261103-7"></script>
   <script src="assets/js/two.min.js?v=20261103-7"></script>
   <script src="assets/js/main.js?v=20261103-7"></script>
