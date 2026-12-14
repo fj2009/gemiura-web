@@ -240,26 +240,102 @@
 
   const montarTilt = () => {
     if (!fino) return;
-    $$('.proyecto:not(.proyecto--grande)').forEach(card => {
+    $$('.proyecto:not(.proyecto--grande), .hero__panel').forEach(card => {
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
         const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
         const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
       });
       card.addEventListener('pointerleave', () => {
+        anime({ targets: card, rotateX: 0, rotateY: 0, translateY: 0, duration: 450, easing: 'easeOutExpo' });
         card.style.transform = '';
       });
     });
   };
 
+  const montarParallax = () => {
+    const blobs = $$('.fondo-ambiente [data-parallax]');
+    const bandas = $$('.banda__media img');
+    if (!blobs.length && !bandas.length) return;
+    let ticking = false;
+    const run = () => {
+      const y = window.scrollY || 0;
+      blobs.forEach(b => {
+        const s = parseFloat(b.dataset.parallax || '0.06');
+        b.style.transform = `translate3d(0, ${y * s}px, 0)`;
+      });
+      ticking = false;
+    };
+    run();
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(run);
+    }, { passive: true });
+
+    // floating ambient motion
+    if (blobs.length && typeof anime !== 'undefined') {
+      anime({
+        targets: '.fondo-ambiente .fa1',
+        translateX: [0, 40, -20, 0],
+        translateY: [0, -30, 20, 0],
+        scale: [1, 1.06, 0.98, 1],
+        duration: 18000,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+      anime({
+        targets: '.fondo-ambiente .fa2',
+        translateX: [0, -35, 15, 0],
+        translateY: [0, 25, -25, 0],
+        scale: [1, 0.96, 1.05, 1],
+        duration: 22000,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+      anime({
+        targets: '.fondo-ambiente .fa3',
+        translateX: [0, 25, -15, 0],
+        translateY: [0, -20, 15, 0],
+        duration: 20000,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+    }
+  };
+
+  const montarReveladoExtra = () => {
+    if (!('IntersectionObserver' in window)) return;
+    const items = $$('.faq__item, .metrica').filter(el => !el.__fx && !el.hasAttribute('data-reveal'));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.__fx) return;
+        el.__fx = true;
+        anime({
+          targets: el,
+          opacity: [0, 1],
+          translateY: [24, 0],
+          duration: 800,
+          easing: 'cubicBezier(.22,1,.36,1)'
+        });
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+    items.forEach(el => { el.style.opacity = '0'; io.observe(el); });
+  };
+
   const init = () => {
     montarCampo();
     montarRevelados();
+    montarReveladoExtra();
     montarContadores();
     montarMagneticos();
     montarBrillo();
     montarTilt();
+    montarParallax();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
